@@ -72,6 +72,9 @@ Panel {
   // call was ever going to show.
   readonly property int cameraMaxSize: Number(setting("cameraMaxSize", 1920))
   readonly property int cameraFps: Number(setting("cameraFps", 30))
+  // Shape of the picture. 16:9 is what calls send; 4:3 is the sensor's own
+  // shape, so it is the widest view and crops nothing.
+  readonly property string cameraAspect: String(setting("cameraAspect", "16:9"))
   readonly property bool livePreview: setting("livePreview", true) === true
   readonly property string codec: setting("codec", "h264")
   readonly property int bitrate: Number(setting("bitrateMbps", 20))
@@ -174,7 +177,8 @@ Panel {
                "--back-rotation", String(pick("back", backRotation)),
                "--front-rotation", String(pick("front", frontRotation)),
                "--max-size", String(pick("maxSize", cameraMaxSize)),
-               "--fps", String(pick("fps", cameraFps))])
+               "--fps", String(pick("fps", cameraFps)),
+               "--aspect", String(pick("aspect", cameraAspect))])
   }
 
   // scrcpy reads the orientation, the size and the frame rate once, when it
@@ -732,6 +736,28 @@ Panel {
                 onChanged: function(next) {
                   root.setCaptureQuality("cameraFps", "fps", Number(next))
                 }
+              }
+            }
+          }
+
+          Column {
+            width: parent.width
+            spacing: Style.space(6)
+
+            InfoLabel { text: "Aspect ratio" }
+
+            ButtonGroup {
+              options: [
+                { value: "16:9", label: "16:9" },
+                { value: "4:3", label: "4:3" },
+                { value: "1:1", label: "1:1" }
+              ]
+              value: root.cameraAspect
+              foreground: root.foreground
+              fontFamily: root.fontFamily
+              fontSize: Style.font.bodySmall
+              onChanged: function(next) {
+                root.setCaptureQuality("cameraAspect", "aspect", next)
               }
             }
           }

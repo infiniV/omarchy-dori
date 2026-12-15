@@ -36,6 +36,7 @@
       "frontRotation": 0,
       "cameraMaxSize": 1920,
       "cameraFps": 30,
+      "cameraAspect": "16:9",
       "livePreview": true,
       "keyboardMode": "sdk"
     },
@@ -122,6 +123,18 @@
         ],
         "defaultValue": "30",
         "description": "Capture rate for the webcam stream. 30 is what video calls use; 60 is for recording something that moves."
+      },
+      {
+        "key": "cameraAspect",
+        "type": "enum",
+        "label": "Camera aspect ratio",
+        "options": [
+          "16:9",
+          "4:3",
+          "1:1"
+        ],
+        "defaultValue": "16:9",
+        "description": "Shape of the captured picture. 16:9 is what video calls send; 4:3 is the sensor's own shape and crops nothing, which suits OBS and recording. Also on the panel, under CAMERA."
       },
       {
         "key": "codec",

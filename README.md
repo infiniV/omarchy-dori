@@ -144,6 +144,7 @@ Omarchy renders these from the manifest, under the plugin's own settings.
 | Back / front camera rotation | `0` / `0` | clockwise turn applied to the picture, for a sensor that arrives rotated; set `180` if it is upside down. Also on the panel, under CAMERA, where it follows the camera you have selected |
 | Camera resolution | `1080p` | longest edge of the captured picture. 4K mostly heats the phone up for detail the far end scales away again |
 | Camera frame rate | `30` | what video calls use; `60` is for recording something that moves |
+| Camera aspect ratio | `16:9` | shape of the picture. Calls send 16:9; `4:3` is the sensor's own shape and crops nothing, for OBS or recording; `1:1` is square. Also on the panel, under CAMERA |
 | Typing into the mirror | `sdk` | `uhid` acts like a real keyboard: it needs a layout set on the phone first, and on some Samsungs it leaves the phone's own keyboard wedged |
 | Mirror codec | `h264` | `h265` is smaller at the same quality and needs a phone that encodes it |
 | Mirror bitrate | `20 Mbps` | 4 is unwatchable, 60 saturates USB 2 |
@@ -158,7 +159,7 @@ which is which.
 
 ```bash
 bin/dori-status [--full]        # one JSON blob: device, battery, camera, mirror
-bin/dori-camera back|front|off|cycle [--back-rotation 180] [--max-size 1280] [--fps 60]
+bin/dori-camera back|front|off|cycle [--back-rotation 180] [--max-size 1280] [--fps 60] [--aspect 4:3]
 bin/dori-view   start|stop|toggle    # watch the loopback node in mpv or ffplay
 bin/dori-mirror start|toggle|focus|stop|restart [--codec h265] [--bitrate 30M]
 bin/dori-shot                   # screenshot to ~/Pictures/dori and the clipboard
