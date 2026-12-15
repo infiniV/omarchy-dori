@@ -37,6 +37,18 @@ MODE=""
 LOG="$RUNDIR/camera.log"
 
 while (($# > 0)); do
+  # A value flag given last would leave `shift 2` nothing to shift: shift then
+  # fails without moving, and the loop spins on the same argument forever.
+  case "$1" in
+    --device | --back-id | --front-id | --back-rotation | --front-rotation | \
+      --max-size | --fps | --aspect)
+      if (($# < 2)); then
+        echo "dori-camera: $1 needs a value" >&2
+        echo "Usage: dori-camera <back|front|off|cycle> [flags]; see --help" >&2
+        exit 1
+      fi
+      ;;
+  esac
   case "$1" in
     --device) DEVICE="${2:-}"; shift 2 ;;
     --back-id) BACK_ID="${2:-0}"; shift 2 ;;
